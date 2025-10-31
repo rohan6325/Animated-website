@@ -44,17 +44,24 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
   }, []);
 
   useEffect(() => {
-    if (isMobile || !containerRef.current || !cubeRef.current) return;
+    if (!containerRef.current || !cubeRef.current) return;
 
     const container = containerRef.current;
     const cube = cubeRef.current;
 
-    // Check for reduced motion
+    // Check for reduced motion - but still show cube, just no animation
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || isMobile) {
+      // Show cube but don't animate
+      gsap.set(cube, {
+        rotationY: -20,
+        rotationX: 0,
+      });
+      return;
+    }
 
     // Create scroll-triggered cube rotation
     const tl = gsap.timeline({
@@ -73,17 +80,17 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
       },
     });
 
-    // Set initial tilt to show 3D depth
+    // Set initial tilt to show 3D depth - DRAMATIC angle
     gsap.set(cube, {
-      rotationY: -15,
+      rotationY: -25,
       rotationX: 0,
     });
 
     // Animate cube rotation through each face with Y-axis rotation to show edges
     faces.forEach((_, i) => {
       if (i > 0) {
-        // Add Y-axis rotation during transition to show cube edges
-        const yRotation = -15 + (i * 10); // Slight Y rotation change per face
+        // Add Y-axis rotation during transition to show cube edges - DRAMATIC
+        const yRotation = -25 + (i * 15); // Large Y rotation change per face
 
         tl.to(cube, {
           rotationX: i * -90,
@@ -123,7 +130,7 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
       ref={containerRef}
       className="cube-container h-screen w-full overflow-hidden"
       style={{
-        perspective: "2000px",
+        perspective: "1500px",
         perspectiveOrigin: "50% 50%",
       }}
     >
@@ -132,21 +139,21 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
           ref={cubeRef}
           className="cube"
           style={{
-            width: "90vw",
-            height: "85vh",
-            maxWidth: "1400px",
-            maxHeight: "900px",
+            width: "85vw",
+            height: "80vh",
+            maxWidth: "1200px",
+            maxHeight: "800px",
             position: "relative",
             transformStyle: "preserve-3d",
-            transform: "rotateY(-15deg) rotateX(0deg)",
+            transform: "rotateY(-25deg) rotateX(0deg)",
           }}
         >
           {faces.map((face, index) => {
-            // Use a larger distance for more pronounced 3D effect
+            // Use a DRAMATICALLY larger distance for extreme 3D pop-out effect
             const distance =
               typeof window !== "undefined"
-                ? Math.min(window.innerHeight * 0.5, window.innerWidth * 0.5)
-                : 600;
+                ? Math.min(window.innerHeight * 0.7, window.innerWidth * 0.7)
+                : 800;
 
             let transform = "";
             switch (index) {
@@ -186,11 +193,11 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
                   justifyContent: "center",
                   overflow: "hidden",
                   borderRadius: "12px",
-                  border: "4px solid rgba(255, 255, 255, 0.2)",
+                  border: "6px solid rgba(255, 255, 255, 0.4)",
                   boxShadow: `
-                    0 30px 90px rgba(0, 0, 0, 0.8),
-                    0 0 0 1px rgba(255, 255, 255, 0.1),
-                    inset 0 1px 0 rgba(255, 255, 255, 0.1)
+                    0 40px 120px rgba(0, 0, 0, 0.9),
+                    0 0 0 2px rgba(255, 255, 255, 0.2),
+                    inset 0 2px 0 rgba(255, 255, 255, 0.15)
                   `,
                 }}
               >
@@ -205,8 +212,8 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
           {(() => {
             const distance =
               typeof window !== "undefined"
-                ? Math.min(window.innerHeight * 0.5, window.innerWidth * 0.5)
-                : 600;
+                ? Math.min(window.innerHeight * 0.7, window.innerWidth * 0.7)
+                : 800;
 
             return (
               <>
@@ -217,11 +224,11 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
                     position: "absolute",
                     width: "100%",
                     height: "100%",
-                    backgroundColor: "#1a1a1a",
+                    backgroundColor: "#333333",
                     transform: `rotateY(-90deg) translateZ(${distance}px)`,
                     backfaceVisibility: "hidden",
                     borderRadius: "12px",
-                    border: "4px solid rgba(255, 255, 255, 0.15)",
+                    border: "6px solid rgba(255, 255, 255, 0.3)",
                     boxShadow: "0 30px 90px rgba(0, 0, 0, 0.8)",
                   }}
                 />
@@ -232,11 +239,11 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
                     position: "absolute",
                     width: "100%",
                     height: "100%",
-                    backgroundColor: "#2a2a2a",
+                    backgroundColor: "#444444",
                     transform: `rotateY(90deg) translateZ(${distance}px)`,
                     backfaceVisibility: "hidden",
                     borderRadius: "12px",
-                    border: "4px solid rgba(255, 255, 255, 0.15)",
+                    border: "6px solid rgba(255, 255, 255, 0.3)",
                     boxShadow: "0 30px 90px rgba(0, 0, 0, 0.8)",
                   }}
                 />
