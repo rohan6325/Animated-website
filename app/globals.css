@@ -126,6 +126,60 @@ p {
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* 3D Cube Styles */
+.cube-container {
+  background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+}
+
+.cube {
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.cube-face {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.cube-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.face-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Enhanced animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
 /* Mobile styles */
 @media (max-width: 768px) {
   .horizontal-scroll-container {
@@ -141,5 +195,13 @@ p {
 
   h1 {
     font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+
+  .cube-container {
+    perspective: none;
+  }
+
+  .mobile-sections {
+    width: 100%;
   }
 }
