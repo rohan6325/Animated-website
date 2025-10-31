@@ -35,14 +35,11 @@ export default function ContactFace() {
 
   return (
     <div className="w-full h-full flex items-center justify-center relative overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-green-950 via-emerald-800 to-teal-700" />
-
       {/* Animated circles */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute inset-0 overflow-hidden opacity-30">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-white rounded-full blur-3xl animate-pulse" />
         <div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl animate-pulse"
+          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-amber-200 rounded-full blur-3xl animate-pulse"
           style={{ animationDelay: "2s" }}
         />
       </div>
@@ -52,15 +49,15 @@ export default function ContactFace() {
         <div className="max-w-4xl w-full">
           {/* Header */}
           <div className="text-center mb-12">
-            <div className="text-sm uppercase tracking-widest text-emerald-300 mb-4">
-              Get in Touch
+            <div className="text-sm uppercase tracking-widest text-amber-200 mb-4">
+              Section 4 • Get in Touch
             </div>
-            <h2 className="text-6xl md:text-7xl font-bold text-white leading-tight mb-6">
+            <h2 className="text-6xl md:text-7xl font-bold text-white leading-tight mb-6 drop-shadow-2xl">
               Let&apos;s Create
               <br />
-              <span className="text-emerald-300">Together</span>
+              <span className="text-white/80">Together</span>
             </h2>
-            <p className="text-xl text-white/80 max-w-2xl mx-auto">
+            <p className="text-xl text-white/90 max-w-2xl mx-auto drop-shadow-lg">
               Have a project in mind? We&apos;d love to hear about it and help
               bring your vision to life.
             </p>
@@ -78,15 +75,15 @@ export default function ContactFace() {
                 <div
                   className={`p-6 rounded-xl border-2 transition-all duration-300 ${
                     hoveredSocial === social.name
-                      ? "border-emerald-400 bg-emerald-400/10 transform scale-105"
-                      : "border-white/20 bg-white/5"
+                      ? "border-white bg-white/20 transform scale-105"
+                      : "border-white/30 bg-white/5"
                   }`}
                 >
                   <div className="text-4xl mb-3 text-center">{social.icon}</div>
                   <div className="text-sm text-white/70 text-center mb-1">
                     {social.name}
                   </div>
-                  <div className="text-sm text-emerald-300 text-center font-medium">
+                  <div className="text-sm text-white text-center font-medium">
                     {social.handle}
                   </div>
                 </div>
@@ -96,7 +93,7 @@ export default function ContactFace() {
 
           {/* CTA Button */}
           <div ref={formRef} className="mt-12 text-center">
-            <button className="form-item px-12 py-5 bg-emerald-500 hover:bg-emerald-400 text-white text-lg font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-emerald-500/50">
+            <button className="form-item px-12 py-5 bg-white text-amber-600 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-white/50">
               Start a Project
             </button>
           </div>

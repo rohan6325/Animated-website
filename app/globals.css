@@ -128,18 +128,31 @@ p {
 
 /* 3D Cube Styles */
 .cube-container {
-  background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+  background: radial-gradient(circle at center, #0a0a0a 0%, #000000 100%);
+  position: relative;
+}
+
+.cube-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 70% 70%, rgba(244, 63, 94, 0.1) 0%, transparent 50%);
+  pointer-events: none;
 }
 
 .cube {
   transform-style: preserve-3d;
   transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform;
+  filter: drop-shadow(0 50px 100px rgba(0, 0, 0, 0.9));
 }
 
 .cube-face {
   transform-style: preserve-3d;
   backface-visibility: hidden;
+  position: relative;
 }
 
 .cube-face::before {
@@ -148,12 +161,26 @@ p {
   inset: 0;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0) 50%,
-    rgba(0, 0, 0, 0.2) 100%
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.05) 30%,
+    rgba(0, 0, 0, 0.1) 70%,
+    rgba(0, 0, 0, 0.3) 100%
   );
   pointer-events: none;
   z-index: 1;
+  border-radius: inherit;
+}
+
+.cube-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.3) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: inherit;
 }
 
 .face-content {

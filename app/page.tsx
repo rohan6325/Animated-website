@@ -11,22 +11,22 @@ export default function Home() {
     {
       id: "home",
       component: <HomeFace />,
-      color: "#000000",
+      color: "#6366f1", // Vibrant indigo
     },
     {
       id: "about",
       component: <AboutFace />,
-      color: "#991b1b",
+      color: "#f43f5e", // Vibrant rose/pink
     },
     {
       id: "projects",
       component: <ProjectsFace />,
-      color: "#1e3a8a",
+      color: "#10b981", // Vibrant emerald green
     },
     {
       id: "contact",
       component: <ContactFace />,
-      color: "#064e3b",
+      color: "#f59e0b", // Vibrant amber/orange
     },
   ];
 

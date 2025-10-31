@@ -113,7 +113,7 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
       ref={containerRef}
       className="cube-container h-screen w-full overflow-hidden"
       style={{
-        perspective: "1200px",
+        perspective: "2000px",
         perspectiveOrigin: "50% 50%",
       }}
     >
@@ -122,21 +122,21 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
           ref={cubeRef}
           className="cube"
           style={{
-            width: "80vw",
-            height: "80vh",
-            maxWidth: "1200px",
-            maxHeight: "800px",
+            width: "90vw",
+            height: "85vh",
+            maxWidth: "1400px",
+            maxHeight: "900px",
             position: "relative",
             transformStyle: "preserve-3d",
             transform: "rotateX(0deg)",
           }}
         >
           {faces.map((face, index) => {
-            // Use a default distance for SSR, will be correct after hydration
+            // Use a larger distance for more pronounced 3D effect
             const distance =
               typeof window !== "undefined"
-                ? Math.min(window.innerHeight * 0.4, window.innerWidth * 0.4)
-                : 400;
+                ? Math.min(window.innerHeight * 0.5, window.innerWidth * 0.5)
+                : 600;
 
             let transform = "";
             switch (index) {
@@ -175,8 +175,13 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
                   alignItems: "center",
                   justifyContent: "center",
                   overflow: "hidden",
-                  borderRadius: "20px",
-                  boxShadow: "0 20px 60px rgba(0, 0, 0, 0.5)",
+                  borderRadius: "12px",
+                  border: "4px solid rgba(255, 255, 255, 0.2)",
+                  boxShadow: `
+                    0 30px 90px rgba(0, 0, 0, 0.8),
+                    0 0 0 1px rgba(255, 255, 255, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.1)
+                  `,
                 }}
               >
                 <div className="face-content w-full h-full">

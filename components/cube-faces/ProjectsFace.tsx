@@ -51,11 +51,8 @@ export default function ProjectsFace() {
 
   return (
     <div className="w-full h-full flex items-center justify-center relative overflow-hidden">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-950 via-blue-800 to-cyan-700" />
-
       {/* Floating 3D element */}
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] opacity-10">
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] opacity-20">
         <ThreeScene
           geometryType="torus"
           color="#ffffff"
@@ -66,13 +63,13 @@ export default function ProjectsFace() {
       {/* Content */}
       <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-16">
         <div className="text-center mb-12">
-          <div className="text-sm uppercase tracking-widest text-cyan-300 mb-4">
-            Our Work
+          <div className="text-sm uppercase tracking-widest text-emerald-200 mb-4">
+            Section 3 • Our Work
           </div>
-          <h2 className="text-6xl md:text-7xl font-bold text-white leading-tight">
+          <h2 className="text-6xl md:text-7xl font-bold text-white leading-tight drop-shadow-2xl">
             Featured
             <br />
-            <span className="text-cyan-300">Projects</span>
+            <span className="text-white/80">Projects</span>
           </h2>
         </div>
 
