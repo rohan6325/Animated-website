@@ -73,11 +73,21 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
       },
     });
 
-    // Animate cube rotation through each face
+    // Set initial tilt to show 3D depth
+    gsap.set(cube, {
+      rotationY: -15,
+      rotationX: 0,
+    });
+
+    // Animate cube rotation through each face with Y-axis rotation to show edges
     faces.forEach((_, i) => {
       if (i > 0) {
+        // Add Y-axis rotation during transition to show cube edges
+        const yRotation = -15 + (i * 10); // Slight Y rotation change per face
+
         tl.to(cube, {
           rotationX: i * -90,
+          rotationY: yRotation,
           ease: "power2.inOut",
           duration: 1,
         });
@@ -128,7 +138,7 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
             maxHeight: "900px",
             position: "relative",
             transformStyle: "preserve-3d",
-            transform: "rotateX(0deg)",
+            transform: "rotateY(-15deg) rotateX(0deg)",
           }}
         >
           {faces.map((face, index) => {
@@ -190,6 +200,49 @@ export default function CubeScroll({ faces }: CubeScrollProps) {
               </div>
             );
           })}
+
+          {/* Left and Right side faces for visible edges */}
+          {(() => {
+            const distance =
+              typeof window !== "undefined"
+                ? Math.min(window.innerHeight * 0.5, window.innerWidth * 0.5)
+                : 600;
+
+            return (
+              <>
+                {/* Left side */}
+                <div
+                  className="cube-face cube-side"
+                  style={{
+                    position: "absolute",
+                    width: "100%",
+                    height: "100%",
+                    backgroundColor: "#1a1a1a",
+                    transform: `rotateY(-90deg) translateZ(${distance}px)`,
+                    backfaceVisibility: "hidden",
+                    borderRadius: "12px",
+                    border: "4px solid rgba(255, 255, 255, 0.15)",
+                    boxShadow: "0 30px 90px rgba(0, 0, 0, 0.8)",
+                  }}
+                />
+                {/* Right side */}
+                <div
+                  className="cube-face cube-side"
+                  style={{
+                    position: "absolute",
+                    width: "100%",
+                    height: "100%",
+                    backgroundColor: "#2a2a2a",
+                    transform: `rotateY(90deg) translateZ(${distance}px)`,
+                    backfaceVisibility: "hidden",
+                    borderRadius: "12px",
+                    border: "4px solid rgba(255, 255, 255, 0.15)",
+                    boxShadow: "0 30px 90px rgba(0, 0, 0, 0.8)",
+                  }}
+                />
+              </>
+            );
+          })()}
         </div>
       </div>
 

@@ -128,18 +128,8 @@ p {
 
 /* 3D Cube Styles */
 .cube-container {
-  background: radial-gradient(circle at center, #0a0a0a 0%, #000000 100%);
+  background: #000000;
   position: relative;
-}
-
-.cube-container::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 70% 70%, rgba(244, 63, 94, 0.1) 0%, transparent 50%);
-  pointer-events: none;
 }
 
 .cube {
